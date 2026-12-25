@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
-import Hero from "./components/hero";
+import Hero from "./components/Hero";
 import TrustStrip from "./components/TrustStrip";
 import CategorySection from "./components/CategorySection";
 import ProductSection from "./components/ProductSection";
