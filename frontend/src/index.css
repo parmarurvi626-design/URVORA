@@ -1,2 +1,639 @@
 
 @import "tailwindcss";
+
+/* =====================================
+   URVORA — REFINED HERO ANIMATIONS
+===================================== */
+
+@keyframes urvoraTextReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes urvoraImageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes urvoraImageZoom {
+  from {
+    transform: scale(1.015);
+  }
+  to {
+    transform: scale(1.065);
+  }
+}
+
+@keyframes urvoraFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+@keyframes urvoraBackgroundDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-18px, 14px, 0) scale(1.06);
+  }
+}
+
+@keyframes urvoraUnderline {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* Hero label */
+
+.hero-label {
+  opacity: 0;
+  animation: urvoraTextReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+  font-weight: 500;
+  letter-spacing: 5px;
+  color: #476885;
+}
+
+/* Hero heading */
+
+.hero-line {
+  opacity: 0;
+  letter-spacing: -2px;
+  animation: urvoraTextReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-line-one {
+  animation-delay: 0.18s;
+}
+
+.hero-line-two {
+  animation-delay: 0.36s;
+}
+
+.hero-line-three {
+  animation-delay: 0.54s;
+}
+
+/* Underline */
+
+.hero-underline {
+  transform-origin: left center;
+  animation: urvoraUnderline 0.85s ease 0.78s both;
+}
+
+/* Description */
+
+.hero-description {
+  opacity: 0;
+  animation: urvoraTextReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+}
+
+/* Button */
+
+.hero-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  opacity: 0;
+  animation: urvoraTextReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+  letter-spacing: 2px;
+  font-weight: 500;
+  box-shadow: 0 5px 18px rgba(23, 43, 77, 0.10);
+  transition:
+    transform 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.hero-button::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  transform: skewX(-20deg);
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    transparent
+  );
+  transition: left 0.75s ease;
+  pointer-events: none;
+}
+
+.hero-button:hover {
+  transform: translateY(-3px);
+  background-color: #476885;
+  box-shadow: 0 12px 28px rgba(23, 43, 77, 0.18);
+}
+
+.hero-button:hover::before {
+  left: 145%;
+}
+
+/* Hero image */
+
+.hero-image-wrapper {
+  opacity: 0;
+  animation: urvoraImageReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+  filter: drop-shadow(0 18px 25px rgba(23, 43, 77, 0.08));
+}
+
+.hero-image-wrapper::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  pointer-events: none;
+}
+
+.hero-image {
+  display: block;
+  filter: brightness(0.99) contrast(1.025);
+  transform: scale(1);
+  transition: transform 0.7s ease;
+}
+
+/* Floating decorations */
+
+.hero-float {
+  border-color: rgba(71, 104, 133, 0.42);
+  animation: urvoraFloat 7s ease-in-out infinite;
+}
+
+.hero-float-two {
+  animation: urvoraFloat 8s ease-in-out 0.5s infinite reverse;
+}
+
+.hero-bg-one {
+  animation: urvoraBackgroundDrift 12s ease-in-out infinite alternate;
+}
+
+.hero-bg-two {
+  animation: urvoraBackgroundDrift 15s ease-in-out infinite alternate-reverse;
+}
+
+/* Tagline and image caption */
+
+.hero-tagline {
+  opacity: 0;
+  animation: urvoraTextReveal 0.8s ease 1.08s forwards;
+}
+
+.hero-caption {
+  opacity: 0;
+  animation: urvoraTextReveal 0.8s ease 1.15s forwards;
+}
+
+/* =====================================
+   URVORA — NAVBAR INTERACTIONS
+===================================== */
+
+.luxury-nav-link {
+  position: relative;
+  padding-bottom: 6px;
+}
+
+.luxury-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: #476885;
+  transition: width 0.35s ease;
+}
+
+.luxury-nav-link:hover::after {
+  width: 100%;
+}
+
+.luxury-mobile-menu {
+  animation: mobileMenuReveal 0.35s ease both;
+}
+
+@keyframes mobileMenuReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes trustReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   URVORA — CATEGORY ANIMATIONS
+===================================== */
+
+.category-reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.category-reveal.category-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.category-card {
+  transition-delay: var(--card-delay, 0ms);
+}
+
+.category-eyebrow {
+  transition: letter-spacing 0.6s ease;
+}
+
+.category-visible .category-eyebrow {
+  letter-spacing: 5px;
+}
+
+.category-heading {
+  transition:
+    letter-spacing 0.6s ease,
+    transform 0.8s ease;
+}
+
+.category-visible .category-heading {
+  letter-spacing: 1px;
+}
+
+.category-heading-line {
+  width: 0;
+  height: 1px;
+  background: #476885;
+  margin: 18px auto 0;
+  transition: width 1s ease 0.3s;
+}
+
+.category-visible .category-heading-line {
+  width: 65px;
+}
+
+.category-image {
+  transition:
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease;
+}
+
+.category-card:hover .category-image {
+  transform: scale(1.12);
+  filter: brightness(0.82);
+}
+
+.category-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(23, 43, 77, 0.58),
+    rgba(23, 43, 77, 0.08),
+    rgba(23, 43, 77, 0.18)
+  );
+  transition: background 0.7s ease;
+}
+
+.category-card:hover .category-overlay {
+  background: rgba(23, 43, 77, 0.25);
+}
+
+.category-title {
+  transition:
+    transform 0.6s ease,
+    letter-spacing 0.6s ease;
+}
+
+.category-card:hover .category-title {
+  transform: translateY(-7px);
+  letter-spacing: 6px;
+}
+
+.category-explore {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.category-card:hover .category-explore {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.category-border {
+  transition:
+    border-color 0.6s ease,
+    transform 0.6s ease;
+}
+
+.category-card:hover .category-border {
+  border-color: rgba(255, 255, 255, 0.7);
+  transform: scale(0.97);
+}
+
+.category-number {
+  transition:
+    transform 0.6s ease,
+    opacity 0.6s ease;
+}
+
+.category-card:hover .category-number {
+  transform: translateY(-4px);
+  opacity: 1;
+}
+
+/* =====================================
+   ACCESSIBILITY — REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-label,
+  .hero-line,
+  .hero-underline,
+  .hero-description,
+  .hero-button,
+  .hero-image-wrapper,
+  .hero-image,
+  .hero-float,
+  .hero-float-two,
+  .hero-bg-one,
+  .hero-bg-two,
+  .hero-tagline,
+  .hero-caption,
+  .luxury-mobile-menu {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-button,
+  .hero-image,
+  .category-reveal,
+  .category-image,
+  .category-overlay,
+  .category-title,
+  .category-explore,
+  .category-border,
+  .category-number,
+  .category-heading,
+  .category-heading-line {
+    transition: none !important;
+  }
+
+  .category-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .category-explore {
+    opacity: 1;
+    transform: none;
+  }
+
+  .category-heading-line {
+    width: 65px;
+  }
+}
+
+/* =====================================
+   URVORA — PREMIUM HERO EXPERIENCE
+===================================== */
+
+@keyframes urvFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes urvImageEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes urvGentleFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(5deg);
+  }
+}
+
+@keyframes urvBgDrift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-18px, 14px);
+  }
+}
+
+@keyframes urvLightSweep {
+  0% {
+    left: -120%;
+  }
+  35%, 100% {
+    left: 140%;
+  }
+}
+
+/* Initial hidden state */
+
+.urv-hero .urv-kicker,
+.urv-hero .urv-heading,
+.urv-hero .urv-underline,
+.urv-hero .urv-description,
+.urv-hero .urv-button,
+.urv-hero .urv-tagline,
+.urv-hero .urv-image-panel,
+.urv-hero .urv-caption {
+  opacity: 0;
+}
+
+/* Headline entrance */
+
+.urv-hero.urv-is-visible .urv-kicker {
+  animation: urvFadeUp 0.8s ease 0.1s both;
+}
+
+.urv-hero.urv-is-visible .urv-heading-one {
+  animation: urvFadeUp 0.9s ease 0.2s both;
+}
+
+.urv-hero.urv-is-visible .urv-heading-two {
+  animation: urvFadeUp 0.9s ease 0.4s both;
+}
+
+.urv-hero.urv-is-visible .urv-heading-three {
+  animation: urvFadeUp 0.9s ease 0.6s both;
+}
+
+.urv-hero.urv-is-visible .urv-underline {
+  animation: urvFadeUp 0.8s ease 0.75s both;
+}
+
+.urv-hero.urv-is-visible .urv-description {
+  animation: urvFadeUp 0.9s ease 0.8s both;
+}
+
+.urv-hero.urv-is-visible .urv-button {
+  animation: urvFadeUp 0.9s ease 1s both;
+}
+
+.urv-hero.urv-is-visible .urv-tagline {
+  animation: urvFadeUp 0.8s ease 1.15s both;
+}
+
+/* Image entrance — no continuous zoom */
+
+.urv-hero.urv-is-visible .urv-image-panel {
+  animation: urvImageEntrance 1.2s ease 0.35s both;
+}
+
+.urv-hero .urv-photo {
+  position: relative;
+}
+
+.urv-hero .urv-photo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+
+.urv-hero.urv-is-visible .urv-photo::after {
+  animation: urvLightSweep 1.8s ease 1.1s both;
+}
+
+/* Decorative elements */
+
+.urv-hero.urv-is-visible .urv-orbit {
+  animation: urvGentleFloat 7s ease-in-out 1s infinite;
+}
+
+.urv-hero.urv-is-visible .urv-bottom-circle {
+  animation: urvGentleFloat 8s ease-in-out 1.2s infinite reverse;
+}
+
+.urv-hero.urv-is-visible .urv-bg-one {
+  animation: urvBgDrift 12s ease-in-out infinite alternate;
+}
+
+.urv-hero.urv-is-visible .urv-bg-two {
+  animation: urvBgDrift 15s ease-in-out infinite alternate-reverse;
+}
+
+.urv-hero.urv-is-visible .urv-frame {
+  animation: urvFadeUp 1s ease 0.7s both;
+}
+
+.urv-hero.urv-is-visible .urv-caption {
+  animation: urvFadeUp 0.8s ease 1.2s both;
+}
+
+/* Button interaction */
+
+.urv-hero .urv-button {
+  transition:
+    background-color 0.4s ease,
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.urv-hero .urv-button:hover {
+  background-color: #476885;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(23, 43, 77, 0.18);
+}
+
+.urv-hero .urv-arrow {
+  transition: transform 0.35s ease;
+}
+
+.urv-hero .urv-button:hover .urv-arrow {
+  transform: translateX(7px);
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .urv-hero *,
+  .urv-hero *::before,
+  .urv-hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .urv-hero .urv-kicker,
+  .urv-hero .urv-heading,
+  .urv-hero .urv-underline,
+  .urv-hero .urv-description,
+  .urv-hero .urv-button,
+  .urv-hero .urv-tagline,
+  .urv-hero .urv-image-panel,
+  .urv-hero .urv-caption {
+    opacity: 1;
+    transform: none;
+  }
+}

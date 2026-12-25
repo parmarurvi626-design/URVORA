@@ -5,7 +5,10 @@ function AboutSection() {
   const navigate = useNavigate();
 
   return (
-    <section className="py-24 px-8 md:px-20 bg-[#F0F4F8]">
+    <section
+      id="about"
+      className="py-24 px-8 md:px-20 bg-[#F0F4F8] scroll-mt-24"
+    >
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
         {/* About Image */}
@@ -45,6 +48,7 @@ function AboutSection() {
             OUR STORY
           </button>
         </div>
+
       </div>
     </section>
   );

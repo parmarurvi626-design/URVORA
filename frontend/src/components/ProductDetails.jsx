@@ -1,6 +1,6 @@
 
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import products from "../products";
 import { useBag } from "../context/BagContext";
 
@@ -18,6 +18,31 @@ function ProductDetails() {
   );
   const [activeTab, setActiveTab] = useState("description");
 
+  // Customer review form
+  const [reviewName, setReviewName] = useState("");
+  const [reviewComment, setReviewComment] = useState("");
+  const [reviewRating, setReviewRating] = useState(0);
+  const [reviewMessage, setReviewMessage] = useState("");
+
+  // Load customer reviews from localStorage
+  const [allCustomerReviews, setAllCustomerReviews] = useState(() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem("urvora-customer-reviews")
+      ) || {};
+    } catch {
+      return {};
+    }
+  });
+
+  // Save customer reviews whenever they change
+  useEffect(() => {
+    localStorage.setItem(
+      "urvora-customer-reviews",
+      JSON.stringify(allCustomerReviews)
+    );
+  }, [allCustomerReviews]);
+
   if (!product) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center">
@@ -33,6 +58,28 @@ function ProductDetails() {
     ? product.images
     : [product.image];
 
+  const customerReviews = allCustomerReviews[id] || [];
+  const sampleReviews = product.reviews || [];
+
+  const existingCount =
+    product.reviewCount ?? sampleReviews.length;
+
+  const newReviewCount = customerReviews.length;
+  const totalReviewCount = existingCount + newReviewCount;
+
+  const newRatingTotal = customerReviews.reduce(
+    (total, review) => total + review.rating,
+    0
+  );
+
+  const averageRating =
+    totalReviewCount > 0
+      ? (
+          ((product.rating || 0) * existingCount + newRatingTotal) /
+          totalReviewCount
+        ).toFixed(1)
+      : "0.0";
+
   const handleAddToBag = () => {
     addToBag({ ...product, id: Number(id) }, quantity);
     setAddedToBag(true);
@@ -41,14 +88,60 @@ function ProductDetails() {
   const handleBuyNow = () => {
     addToBag({ ...product, id: Number(id) }, quantity);
     navigate("/bag");
+  };
+
+  // Submit customer review
+  const handleSubmitReview = (event) => {
+    event.preventDefault();
+
+    if (reviewRating === 0) {
+      setReviewMessage("Please select a star rating.");
+      return;
+    }
+
+    if (!reviewName.trim() || !reviewComment.trim()) {
+      setReviewMessage("Please fill in all the fields.");
+      return;
+    }
+
+    const newReview = {
+      name: reviewName.trim(),
+      rating: reviewRating,
+      comment: reviewComment.trim(),
     };
+
+    setAllCustomerReviews((previous) => ({
+      ...previous,
+      [id]: [...(previous[id] || []), newReview],
+    }));
+
+    setReviewName("");
+    setReviewComment("");
+    setReviewRating(0);
+    setReviewMessage("Thank you! Your review has been submitted.");
+  };
+
+  // Delete customer review
+  const handleDeleteReview = (reviewIndex) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this review?"
+    );
+
+    if (!confirmDelete) return;
+
+    setAllCustomerReviews((previous) => ({
+      ...previous,
+      [id]: (previous[id] || []).filter(
+        (_, index) => index !== reviewIndex
+      ),
+    }));
+
+    setReviewMessage("Your review has been deleted.");
+  };
 
   const recommendedProducts = products
     .filter((item, index) => {
-      return (
-        index !== Number(id) &&
-        item.category === product.category
-      );
+      return index !== Number(id) && item.category === product.category;
     })
     .slice(0, 4);
 
@@ -119,6 +212,17 @@ function ProductDetails() {
               Discover this essential from the URVORA collection.
             </p>
 
+            {/* Rating Summary */}
+            <div className="flex items-center gap-2 mt-4">
+              <span className="text-yellow-500">
+                {"★".repeat(Math.round(Number(averageRating)))}
+                {"☆".repeat(5 - Math.round(Number(averageRating)))}
+              </span>
+              <span className="text-sm text-gray-600">
+                {averageRating} ({totalReviewCount} reviews)
+              </span>
+            </div>
+
             <div className="border-t border-b border-[#DCE4EC] py-6 mt-7">
               <p className="text-3xl font-semibold text-[#172B4D]">
                 ₹{product.price}
@@ -147,9 +251,7 @@ function ProductDetails() {
                 </span>
 
                 <button
-                  onClick={() =>
-                    setQuantity((previous) => previous + 1)
-                  }
+                  onClick={() => setQuantity((previous) => previous + 1)}
                   className="px-5 py-3 hover:bg-[#E8EEF4]"
                   aria-label="Increase quantity"
                 >
@@ -192,10 +294,7 @@ function ProductDetails() {
                 ["Secure Shopping", "Secure checkout"],
                 ["URVORA Care", "Here for your routine"],
               ].map(([title, description]) => (
-                <div
-                  key={title}
-                  className="bg-[#E8EEF4] p-4"
-                >
+                <div key={title} className="bg-[#E8EEF4] p-4">
                   <p className="text-sm font-semibold text-[#172B4D]">
                     {title}
                   </p>
@@ -247,9 +346,9 @@ function ProductDetails() {
 
           {activeTab === "highlights" && (
             <ul className="list-disc pl-5 space-y-2">
-                {(product.benefits || []).map((benefit, index) => (
+              {(product.benefits || []).map((benefit, index) => (
                 <li key={index}>{benefit}</li>
-                ))}
+              ))}
             </ul>
           )}
 
@@ -277,16 +376,33 @@ function ProductDetails() {
           Customer Reviews
         </h2>
 
-        {product.reviews?.length > 0 ? (
+        {/* Rating Overview */}
+        <div className="bg-white border border-[#DCE4EC] p-6 mt-6">
+          <p className="text-4xl font-semibold text-[#172B4D]">
+            {averageRating} / 5
+          </p>
+
+          <p className="text-yellow-500 text-xl mt-2">
+            {"★".repeat(Math.round(Number(averageRating)))}
+            {"☆".repeat(5 - Math.round(Number(averageRating)))}
+          </p>
+
+          <p className="text-sm text-gray-500 mt-2">
+            Based on {totalReviewCount} reviews
+          </p>
+        </div>
+
+        {/* Existing Sample Reviews */}
+        {sampleReviews.length > 0 && (
           <>
-            <p className="text-xs text-gray-500 mt-2">
+            <p className="text-xs text-gray-500 mt-6">
               Sample Reviews — demonstration content, not verified customer feedback.
             </p>
 
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
-              {product.reviews.map((review, index) => (
+            <div className="grid md:grid-cols-2 gap-6 mt-5">
+              {sampleReviews.map((review, index) => (
                 <div
-                  key={index}
+                  key={`sample-${index}`}
                   className="bg-white p-6 border border-[#DCE4EC]"
                 >
                   <p className="font-medium text-[#172B4D]">
@@ -294,7 +410,8 @@ function ProductDetails() {
                   </p>
 
                   <p className="text-yellow-500 mt-2">
-                    {"⭐".repeat(review.rating)}
+                    {"★".repeat(review.rating)}
+                    {"☆".repeat(5 - review.rating)}
                   </p>
 
                   <p className="text-gray-600 text-sm mt-3">
@@ -304,11 +421,139 @@ function ProductDetails() {
               ))}
             </div>
           </>
-        ) : (
-          <p className="text-gray-500 mt-5">
-            No customer reviews available yet.
-          </p>
         )}
+
+        {/* Customer Submitted Reviews */}
+        {customerReviews.length > 0 && (
+          <>
+            <h3 className="text-lg font-medium text-[#172B4D] mt-10">
+              Customer Feedback
+            </h3>
+
+            <div className="grid md:grid-cols-2 gap-6 mt-5">
+              {customerReviews.map((review, index) => (
+                <div
+                  key={`customer-${index}`}
+                  className="bg-white p-6 border border-[#DCE4EC]"
+                >
+                  <div className="flex justify-between items-start gap-3">
+                    <p className="font-medium text-[#172B4D]">
+                      {review.name}
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteReview(index)}
+                      className="text-sm text-red-500 hover:text-red-700 transition"
+                    >
+                      Delete
+                    </button>
+                  </div>
+
+                  <p className="text-yellow-500 mt-2">
+                    {"★".repeat(review.rating)}
+                    {"☆".repeat(5 - review.rating)}
+                  </p>
+
+                  <p className="text-gray-600 text-sm mt-3">
+                    {review.comment}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* Write a Review */}
+        <div className="bg-white border border-[#DCE4EC] p-6 md:p-8 mt-12">
+
+          <h3 className="text-xl font-medium text-[#172B4D]">
+            Rate This Product
+          </h3>
+
+          <p className="text-sm text-gray-500 mt-2">
+            Share your experience with the URVORA community.
+          </p>
+
+          <form onSubmit={handleSubmitReview} className="mt-7 space-y-5">
+
+            {/* Star Selection */}
+            <div>
+              <label className="block text-sm font-medium text-[#172B4D] mb-3">
+                Your Rating
+              </label>
+
+              <div className="flex gap-2">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    onClick={() => {
+                      setReviewRating(star);
+                      setReviewMessage("");
+                    }}
+                    className={`text-3xl transition ${
+                      star <= reviewRating
+                        ? "text-yellow-500"
+                        : "text-gray-300"
+                    } hover:scale-110`}
+                    aria-label={`Rate ${star} out of 5 stars`}
+                  >
+                    ★
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Name */}
+            <div>
+              <label className="block text-sm font-medium text-[#172B4D] mb-2">
+                Your Name
+              </label>
+
+              <input
+                type="text"
+                value={reviewName}
+                onChange={(event) => setReviewName(event.target.value)}
+                placeholder="Enter your name"
+                maxLength={50}
+                required
+                className="w-full border border-[#DCE4EC] px-4 py-3 outline-none focus:border-[#172B4D]"
+              />
+            </div>
+
+            {/* Comment */}
+            <div>
+              <label className="block text-sm font-medium text-[#172B4D] mb-2">
+                Your Review
+              </label>
+
+              <textarea
+                value={reviewComment}
+                onChange={(event) => setReviewComment(event.target.value)}
+                placeholder="Tell us what you think about this product..."
+                rows={4}
+                maxLength={500}
+                required
+                className="w-full border border-[#DCE4EC] px-4 py-3 outline-none focus:border-[#172B4D] resize-none"
+              />
+            </div>
+
+            {reviewMessage && (
+              <p className="text-sm text-[#476885]">
+                {reviewMessage}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="bg-[#172B4D] text-white px-8 py-3 hover:bg-[#263F66] transition"
+            >
+              SUBMIT REVIEW
+            </button>
+
+          </form>
+        </div>
 
       </section>
 

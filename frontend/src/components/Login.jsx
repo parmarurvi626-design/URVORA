@@ -1,6 +1,7 @@
 
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
@@ -10,6 +11,7 @@ function Login() {
   const [isLoading, setIsLoading] = useState(false);
 
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -36,8 +38,10 @@ function Login() {
         return;
       }
 
-      navigate("/");
+      // Save logged-in user's details
+      login(data.user);
 
+      navigate("/");
     } catch (error) {
       console.error("Login error:", error);
       setMessage("Unable to connect to the server. Please try again.");
@@ -48,7 +52,6 @@ function Login() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] px-4">
-
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
 
         <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">
@@ -64,7 +67,6 @@ function Login() {
           className="space-y-5"
           autoComplete="off"
         >
-
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Email Address
@@ -131,7 +133,6 @@ function Login() {
           >
             {isLoading ? "Logging in..." : "Login"}
           </button>
-
         </form>
 
         <p className="text-center text-sm text-gray-600 mt-6">
@@ -145,7 +146,6 @@ function Login() {
         </p>
 
       </div>
-
     </div>
   );
 }

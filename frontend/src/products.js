@@ -8,10 +8,10 @@ const products = [
     description: "A gentle eye cream that helps hydrate the delicate under-eye area and keeps the skin feeling soft and refreshed.",
 
     benefits: [
-    "Helps moisturize the under-eye area",
-    "Keeps skin soft and smooth",
-    "Helps reduce the appearance of dryness",
-    "Lightweight and easy to apply"
+      "Helps moisturize the under-eye area",
+      "Keeps skin soft and smooth",
+      "Helps reduce the appearance of dryness",
+      "Lightweight and easy to apply"
     ],
 
     ingredients: "Aqua, Glycerin, Niacinamide, Hyaluronic Acid and Vitamin E.",
@@ -33,401 +33,401 @@ const products = [
     ],
   },
   {
-  name: "Daily Sunscreen",
-  image: "/images/page-12.png",
-  images: ["/images/page-12.png"],
-  price: 399,
-  category: "Skincare",
+    name: "Daily Sunscreen",
+    image: "/images/page-12.png",
+    images: ["/images/page-12.png"],
+    price: 399,
+    category: "Skincare",
 
-  description: "A daily sunscreen designed to be a part of your everyday skincare routine.",
+    description: "A daily sunscreen designed to be a part of your everyday skincare routine.",
 
-  benefits: [
-    "Suitable for daily skincare routines",
-    "Easy to apply",
-    "Convenient everyday sun-care essential"
-  ],
+    benefits: [
+      "Suitable for daily skincare routines",
+      "Easy to apply",
+      "Convenient everyday sun-care essential"
+    ],
 
-  rating: 4.5,
-  reviewCount: 2,
+    rating: 4.5,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Riya",
-      rating: 5,
-      comment: "Lightweight and easy to apply."
-    },
-    {
-      name: "Meera",
-      rating: 4,
-      comment: "A nice addition to my daily skincare routine."
-    }
-  ]
-},
+    reviews: [
+      {
+        name: "Riya",
+        rating: 5,
+        comment: "Lightweight and easy to apply."
+      },
+      {
+        name: "Meera",
+        rating: 4,
+        comment: "A nice addition to my daily skincare routine."
+      }
+    ]
+  },
   {
-  name: "Toothpaste",
-  image: "/images/page-22.png",
-  images: ["/images/page-22.png"],
-  price: 199,
-  category: "Wellness",
+    name: "Toothpaste",
+    image: "/images/page-22.png",
+    images: ["/images/page-22.png"],
+    price: 199,
+    category: "Wellness",
 
-  description: "A daily oral-care essential designed to support your everyday dental hygiene routine.",
+    description: "A daily oral-care essential designed to support your everyday dental hygiene routine.",
 
-  benefits: [
-    "Supports daily oral hygiene",
-    "Easy to include in your daily routine",
-    "Convenient everyday oral-care product"
-  ],
+    benefits: [
+      "Supports daily oral hygiene",
+      "Easy to include in your daily routine",
+      "Convenient everyday oral-care product"
+    ],
 
-  rating: 4.4,
-  reviewCount: 2,
+    rating: 4.4,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Aarav",
-      rating: 5,
-      comment: "Good everyday toothpaste."
-    },
-    {
-      name: "Ishita",
-      rating: 4,
-      comment: "Nice product for daily oral care."
-    }
-  ]
-},
+    reviews: [
+      {
+        name: "Aarav",
+        rating: 5,
+        comment: "Good everyday toothpaste."
+      },
+      {
+        name: "Ishita",
+        rating: 4,
+        comment: "Nice product for daily oral care."
+      }
+    ]
+  },
   {
-  name: "Gentle Face Cleanser",
-  image: "/images/page-31.jpeg",
-  images: ["/images/page-31.jpeg"],
-  price: 349,
-  category: "Skincare",
+    name: "Gentle Face Cleanser",
+    image: "/images/page-31.jpeg",
+    images: ["/images/page-31.jpeg"],
+    price: 349,
+    category: "Skincare",
 
-  description: "A gentle facial cleanser designed for everyday face-cleansing routines.",
+    description: "A gentle facial cleanser designed for everyday face-cleansing routines.",
 
-  benefits: [
-    "Helps remove everyday dirt and impurities",
-    "Suitable for daily cleansing routines",
-    "Leaves skin feeling fresh and clean"
-  ],
+    benefits: [
+      "Helps remove everyday dirt and impurities",
+      "Suitable for daily cleansing routines",
+      "Leaves skin feeling fresh and clean"
+    ],
 
-  rating: 4.6,
-  reviewCount: 2,
+    rating: 4.6,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Sneha",
-      rating: 5,
-      comment: "Leaves my face feeling clean and fresh."
-    },
-    {
-      name: "Kavya",
-      rating: 4,
-      comment: "Nice cleanser for everyday use."
-    }
-  ]
-},
+    reviews: [
+      {
+        name: "Sneha",
+        rating: 5,
+        comment: "Leaves my face feeling clean and fresh."
+      },
+      {
+        name: "Kavya",
+        rating: 4,
+        comment: "Nice cleanser for everyday use."
+      }
+    ]
+  },
   {
-  name: "Roll-ON Deodorant",
-  image: "/images/page-23.png",
-  images: ["/images/page-23.png"],
-  price: 249,
-  category: "Body Care",
+    name: "Roll-ON Deodorant",
+    image: "/images/page-23.png",
+    images: ["/images/page-23.png"],
+    price: 249,
+    category: "Body Care",
 
-  description: "A convenient roll-on deodorant designed for everyday personal care and freshness.",
+    description: "A convenient roll-on deodorant designed for everyday personal care and freshness.",
 
-  benefits: [
-    "Easy roll-on application",
-    "Convenient for everyday use",
-    "Compact and travel-friendly"
-  ],
+    benefits: [
+      "Easy roll-on application",
+      "Convenient for everyday use",
+      "Compact and travel-friendly"
+    ],
 
-  rating: 4.5,
-  reviewCount: 2,
+    rating: 4.5,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Pooja",
-      rating: 5,
-      comment: "Easy to apply and convenient to carry."
-    },
-    {
-      name: "Diya",
-      rating: 4,
-      comment: "A nice addition to my daily personal-care routine."
-    }
-  ]
-},
+    reviews: [
+      {
+        name: "Pooja",
+        rating: 5,
+        comment: "Easy to apply and convenient to carry."
+      },
+      {
+        name: "Diya",
+        rating: 4,
+        comment: "A nice addition to my daily personal-care routine."
+      }
+    ]
+  },
   {
-  name: "Boxed Set of Glossy Slate-Blue Almond Press-on Nials",
-  image: "/images/page-85.jpeg",
-  images: ["/images/page-85.jpeg"],
-  price: 399,
-  category: "Body Care",
+    name: "Boxed Set of Glossy Slate-Blue Almond Press-on Nials",
+    image: "/images/page-85.jpeg",
+    images: ["/images/page-85.jpeg"],
+    price: 399,
+    category: "Body Care",
 
-  description: "A stylish set of glossy slate-blue almond-shaped press-on nails for an elegant manicure look.",
+    description: "A stylish set of glossy slate-blue almond-shaped press-on nails for an elegant manicure look.",
 
-  benefits: [
-    "Elegant almond-shaped nail design",
-    "Glossy slate-blue finish",
-    "Convenient alternative to salon manicures"
-  ],
+    benefits: [
+      "Elegant almond-shaped nail design",
+      "Glossy slate-blue finish",
+      "Convenient alternative to salon manicures"
+    ],
 
-  rating: 4.7,
-  reviewCount: 2,
+    rating: 4.7,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Aisha",
-      rating: 5,
-      comment: "Loved the beautiful blue shade and glossy finish."
-    },
-    {
-      name: "Nisha",
-      rating: 4,
-      comment: "Pretty nails with an elegant shape."
-    }
-  ]
-},
+    reviews: [
+      {
+        name: "Aisha",
+        rating: 5,
+        comment: "Loved the beautiful blue shade and glossy finish."
+      },
+      {
+        name: "Nisha",
+        rating: 4,
+        comment: "Pretty nails with an elegant shape."
+      }
+    ]
+  },
   {
-  name: "Deluxe Facial Spa & Skincare Gift Basket",
-  image: "/images/page-51.png",
-  images: ["/images/page-51.png"],
-  price: 1199,
-  category: "Skincare",
+    name: "Deluxe Facial Spa & Skincare Gift Basket",
+    image: "/images/page-51.png",
+    images: ["/images/page-51.png"],
+    price: 1199,
+    category: "Skincare",
 
-  description: "A thoughtfully presented facial spa and skincare gift basket, ideal for gifting and self-care moments.",
+    description: "A thoughtfully presented facial spa and skincare gift basket, ideal for gifting and self-care moments.",
 
-  benefits: [
-    "Beautiful gift presentation",
-    "Suitable for self-care gifting",
-    "A convenient skincare-themed gift option"
-  ],
+    benefits: [
+      "Beautiful gift presentation",
+      "Suitable for self-care gifting",
+      "A convenient skincare-themed gift option"
+    ],
 
-  rating: 4.8,
-  reviewCount: 2,
+    rating: 4.8,
+    reviewCount: 2,
 
-  reviews: [
+    reviews: [
+      {
+        name: "Tanya",
+        rating: 5,
+        comment: "Beautiful gift basket with a lovely presentation."
+      },
+      {
+        name: "Simran",
+        rating: 5,
+        comment: "A lovely choice for a self-care gift."
+      }
+    ]
+  },
     {
-      name: "Tanya",
-      rating: 5,
-      comment: "Beautiful gift basket with a lovely presentation."
-    },
-    {
-      name: "Simran",
-      rating: 5,
-      comment: "A lovely choice for a self-care gift."
-    }
-  ]
-},
- {
-  name: "Cleanser",
-  image: "/images/page-10.png",
-  images: ["/images/page-10.png"],
-  price: 349,
-  category: "Skincare",
+    name: "Cleanser",
+    image: "/images/page-10.png",
+    images: ["/images/page-10.png"],
+    price: 349,
+    category: "Skincare",
 
-  description: "An everyday facial cleanser designed to make your regular skincare routine simple and convenient.",
+    description: "An everyday facial cleanser designed to make your regular skincare routine simple and convenient.",
 
-  benefits: [
-    "Helps cleanse the face",
-    "Suitable for everyday skincare routines",
-    "Easy to use as part of facial care"
-  ],
+    benefits: [
+      "Helps cleanse the face",
+      "Suitable for everyday skincare routines",
+      "Easy to use as part of facial care"
+    ],
 
-  rating: 4.4,
-  reviewCount: 2,
+    rating: 4.4,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Manya",
-      rating: 5,
-      comment: "Simple and convenient to use."
-    },
-    {
-      name: "Ritika",
-      rating: 4,
-      comment: "A nice basic skincare product."
-    }
-  ]
-},
+    reviews: [
+      {
+        name: "Manya",
+        rating: 5,
+        comment: "Simple and convenient to use."
+      },
+      {
+        name: "Ritika",
+        rating: 4,
+        comment: "A nice basic skincare product."
+      }
+    ]
+  },
   {
-  name: "Luxury Boxed Marbal Blue Stone Facial Roller & Gua Sha Gift Set",
-  image: "/images/page-81.jpeg",
-  images: ["/images/page-81.jpeg"],
-  price: 1199,
-  category: "Skincare",
+    name: "Luxury Boxed Marbal Blue Stone Facial Roller & Gua Sha Gift Set",
+    image: "/images/page-81.jpeg",
+    images: ["/images/page-81.jpeg"],
+    price: 1199,
+    category: "Skincare",
 
-  description: "A luxury facial care gift set featuring a blue stone facial roller and gua sha tool.",
+    description: "A luxury facial care gift set featuring a blue stone facial roller and gua sha tool.",
 
-  benefits: [
-    "Includes facial roller and gua sha tools",
-    "Suitable for facial massage routines",
-    "Elegant boxed gift presentation"
-  ],
+    benefits: [
+      "Includes facial roller and gua sha tools",
+      "Suitable for facial massage routines",
+      "Elegant boxed gift presentation"
+    ],
 
-  rating: 4.7,
-  reviewCount: 2,
+    rating: 4.7,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Ira",
-      rating: 5,
-      comment: "Beautiful set and elegant packaging."
-    },
-    {
-      name: "Neha",
-      rating: 4,
-      comment: "Enjoy using these tools in my skincare routine."
-    }
-  ]
-},
- {
-  name: "Luxury Boxed Silk/Satin Pillowcase And Sleep Mask Gift Set",
-  image: "/images/page-80.png",
-  images: ["/images/page-80.png"],
-  price: 1199,
-  category: "Wellness",
+    reviews: [
+      {
+        name: "Ira",
+        rating: 5,
+        comment: "Beautiful set and elegant packaging."
+      },
+      {
+        name: "Neha",
+        rating: 4,
+        comment: "Enjoy using these tools in my skincare routine."
+      }
+    ]
+  },
+  {
+    name: "Luxury Boxed Silk/Satin Pillowcase And Sleep Mask Gift Set",
+    image: "/images/page-80.png",
+    images: ["/images/page-80.png"],
+    price: 1199,
+    category: "Wellness",
 
-  description: "A coordinated silk or satin-style pillowcase and sleep mask set designed for a comfortable bedtime routine.",
+    description: "A coordinated silk or satin-style pillowcase and sleep mask set designed for a comfortable bedtime routine.",
 
-  benefits: [
-    "Includes a pillowcase and sleep mask",
-    "Suitable for bedtime routines",
-    "Elegant gift-ready presentation"
-  ],
+    benefits: [
+      "Includes a pillowcase and sleep mask",
+      "Suitable for bedtime routines",
+      "Elegant gift-ready presentation"
+    ],
 
-  rating: 4.8,
-  reviewCount: 2,
+    rating: 4.8,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Anika",
-      rating: 5,
-      comment: "Love the coordinated look of this set."
-    },
-    {
-      name: "Sana",
-      rating: 5,
-      comment: "A lovely addition to my bedtime routine."
-    }
-  ]
-},
- {
-  name: "Botanical Reed Diffuser (Eucalyptus & White Tea)",
-  image: "/images/page-44.png",
-  images: ["/images/page-44.png"],
-  price: 599,
-  category: "Wellness",
+    reviews: [
+      {
+        name: "Anika",
+        rating: 5,
+        comment: "Love the coordinated look of this set."
+      },
+      {
+        name: "Sana",
+        rating: 5,
+        comment: "A lovely addition to my bedtime routine."
+      }
+    ]
+  },
+  {
+    name: "Botanical Reed Diffuser (Eucalyptus & White Tea)",
+    image: "/images/page-44.png",
+    images: ["/images/page-44.png"],
+    price: 599,
+    category: "Wellness",
 
-  description: "A botanical reed diffuser featuring eucalyptus and white tea fragrance for a pleasant home atmosphere.",
+    description: "A botanical reed diffuser featuring eucalyptus and white tea fragrance for a pleasant home atmosphere.",
 
-  benefits: [
-    "Eucalyptus and white tea fragrance",
-    "No-flame fragrance option",
-    "Suitable for home and workspace décor"
-  ],
+    benefits: [
+      "Eucalyptus and white tea fragrance",
+      "No-flame fragrance option",
+      "Suitable for home and workspace décor"
+    ],
 
-  rating: 4.7,
-  reviewCount: 2,
+    rating: 4.7,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Megha",
-      rating: 5,
-      comment: "Love the fresh and calming fragrance."
-    },
-    {
-      name: "Rhea",
-      rating: 4,
-      comment: "Looks beautiful in my room."
-    }
-  ]
-},
- {
-  name: "Portable  Arched UV/LED Nails Curing Lamp",
-  image: "/images/page-82.jpeg",
-  images: ["/images/page-82.jpeg"],
-  price: 799,
-  category: "Body Care",
+    reviews: [
+      {
+        name: "Megha",
+        rating: 5,
+        comment: "Love the fresh and calming fragrance."
+      },
+      {
+        name: "Rhea",
+        rating: 4,
+        comment: "Looks beautiful in my room."
+      }
+    ]
+  },
+  {
+    name: "Portable  Arched UV/LED Nails Curing Lamp",
+    image: "/images/page-82.jpeg",
+    images: ["/images/page-82.jpeg"],
+    price: 799,
+    category: "Body Care",
 
-  description: "A portable arched UV/LED nail curing lamp designed for at-home nail care and gel manicure routines.",
+    description: "A portable arched UV/LED nail curing lamp designed for at-home nail care and gel manicure routines.",
 
-  benefits: [
-    "Portable design",
-    "Arched shape for nail curing",
-    "Suitable for home manicure routines"
-  ],
+    benefits: [
+      "Portable design",
+      "Arched shape for nail curing",
+      "Suitable for home manicure routines"
+    ],
 
-  rating: 4.6,
-  reviewCount: 2,
+    rating: 4.6,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Tina",
-      rating: 5,
-      comment: "Compact design and easy to use."
-    },
-    {
-      name: "Mahi",
-      rating: 4,
-      comment: "A useful addition to my nail-care kit."
-    }
-  ]
-},
- {
-  name: "Blue Luxury Skincare & Gua Sha Gift Box",
-  image: "/images/page-62.png",
-  images: ["/images/page-62.png"],
-  price: 1199,
-  category: "Skincare",
+    reviews: [
+      {
+        name: "Tina",
+        rating: 5,
+        comment: "Compact design and easy to use."
+      },
+      {
+        name: "Mahi",
+        rating: 4,
+        comment: "A useful addition to my nail-care kit."
+      }
+    ]
+  },
+  {
+    name: "Blue Luxury Skincare & Gua Sha Gift Box",
+    image: "/images/page-62.png",
+    images: ["/images/page-62.png"],
+    price: 1199,
+    category: "Skincare",
 
-  description: "A luxury blue-themed skincare gift box featuring gua sha-inspired self-care accessories.",
+    description: "A luxury blue-themed skincare gift box featuring gua sha-inspired self-care accessories.",
 
-  benefits: [
-    "Elegant blue gift presentation",
-    "Suitable for skincare gifting",
-    "Designed for self-care occasions"
-  ],
+    benefits: [
+      "Elegant blue gift presentation",
+      "Suitable for skincare gifting",
+      "Designed for self-care occasions"
+    ],
 
-  rating: 4.8,
-  reviewCount: 2,
+    rating: 4.8,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Aarohi",
-      rating: 5,
-      comment: "Beautiful packaging and lovely presentation."
-    },
-    {
-      name: "Ishita",
-      rating: 5,
-      comment: "A lovely gift for skincare lovers."
-    }
-  ]
-},
- {
-  name: "Boxed Set of Blue velvet Cat-Eye  Magnetic Press-On Nails",
-  image: "/images/page-86.jpeg",
-  images: ["/images/page-86.jpeg"],
-  price: 399,
-  category: "Body Care",
+    reviews: [
+      {
+        name: "Aarohi",
+        rating: 5,
+        comment: "Beautiful packaging and lovely presentation."
+      },
+      {
+        name: "Ishita",
+        rating: 5,
+        comment: "A lovely gift for skincare lovers."
+      }
+    ]
+  },
+  {
+    name: "Boxed Set of Blue velvet Cat-Eye  Magnetic Press-On Nails",
+    image: "/images/page-86.jpeg",
+    images: ["/images/page-86.jpeg"],
+    price: 399,
+    category: "Body Care",
 
-  description: "A stylish set of blue velvet cat-eye magnetic press-on nails with an eye-catching finish.",
+    description: "A stylish set of blue velvet cat-eye magnetic press-on nails with an eye-catching finish.",
 
-  benefits: [
-    "Attractive cat-eye nail design",
-    "Rich blue velvet appearance",
-    "Convenient press-on nail style"
-  ],
+    benefits: [
+      "Attractive cat-eye nail design",
+      "Rich blue velvet appearance",
+      "Convenient press-on nail style"
+    ],
 
-  rating: 4.7,
-  reviewCount: 2,
+    rating: 4.7,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Diya",
-      rating: 5,
-      comment: "The cat-eye design looks so beautiful."
-    },
+    reviews: [
+      {
+        name: "Diya",
+        rating: 5,
+        comment: "The cat-eye design looks so beautiful."
+          },
     {
       name: "Kritika",
       rating: 4,
@@ -435,7 +435,7 @@ const products = [
     }
   ]
 },
-  {
+{
   name: "Face Mask",
   image: "/images/page-13.png",
   images: ["/images/page-13.png"],
@@ -445,209 +445,209 @@ const products = [
   description: "A facial mask designed to be included in your regular skincare and pampering routine.",
 
   benefits: [
-    "Suitable for skincare pampering",
-    "Easy to include in a self-care routine",
-    "A convenient facial care essential"
-  ],
+      "Suitable for skincare pampering",
+      "Easy to include in a self-care routine",
+      "A convenient facial care essential"
+    ],
 
-  rating: 4.5,
-  reviewCount: 2,
+    rating: 4.5,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Pihu",
-      rating: 5,
-      comment: "Enjoyed using this as part of my skincare routine."
-    },
-    {
-      name: "Sakshi",
-      rating: 4,
-      comment: "A nice product for a little self-care time."
-    }
-  ]
-},
- {
-  name: "Silicone Facial cleansing Brush",
-  image: "/images/page-69.jpeg",
-  images: ["/images/page-69.jpeg"],
-  price: 499,
-  category: "Skincare",
+    reviews: [
+      {
+        name: "Pihu",
+        rating: 5,
+        comment: "Enjoyed using this as part of my skincare routine."
+      },
+      {
+        name: "Sakshi",
+        rating: 4,
+        comment: "A nice product for a little self-care time."
+      }
+    ]
+  },
+  {
+    name: "Silicone Facial cleansing Brush",
+    image: "/images/page-69.jpeg",
+    images: ["/images/page-69.jpeg"],
+    price: 499,
+    category: "Skincare",
 
-  description: "A soft silicone facial cleansing brush designed to make your face-washing routine easier.",
+    description: "A soft silicone facial cleansing brush designed to make your face-washing routine easier.",
 
-  benefits: [
-    "Soft silicone brush design",
-    "Helps with gentle facial cleansing",
-    "Easy to clean and maintain"
-  ],
+    benefits: [
+      "Soft silicone brush design",
+      "Helps with gentle facial cleansing",
+      "Easy to clean and maintain"
+    ],
 
-  rating: 4.2,
-  reviewCount: 2,
+    rating: 4.2,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Naina",
-      rating: 4,
-      comment: "Easy to hold and convenient to use."
-    },
-    {
-      name: "Roshni",
-      rating: 5,
-      comment: "A useful addition to my face-washing routine."
-    }
-  ]
-},
- {
-  name: "Lip Balm",
-  image: "/images/page-19.png",
-  images: ["/images/page-19.png"],
-  price: 199,
-  category: "Skincare",
+    reviews: [
+      {
+        name: "Naina",
+        rating: 4,
+        comment: "Easy to hold and convenient to use."
+      },
+      {
+        name: "Roshni",
+        rating: 5,
+        comment: "A useful addition to my face-washing routine."
+      }
+    ]
+  },
+  {
+    name: "Lip Balm",
+    image: "/images/page-19.png",
+    images: ["/images/page-19.png"],
+    price: 199,
+    category: "Skincare",
 
-  description: "A daily lip-care essential designed to help keep lips feeling soft and moisturized.",
+    description: "A daily lip-care essential designed to help keep lips feeling soft and moisturized.",
 
-  benefits: [
-    "Helps moisturize dry lips",
-    "Convenient for everyday lip care",
-    "Easy to carry and apply"
-  ],
+    benefits: [
+      "Helps moisturize dry lips",
+      "Convenient for everyday lip care",
+      "Easy to carry and apply"
+    ],
 
-  rating: 3.9,
-  reviewCount: 2,
+    rating: 3.9,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Aditi",
-      rating: 4,
-      comment: "Easy to apply and convenient to carry."
-    },
-    {
-      name: "Tara",
-      rating: 3,
-      comment: "A simple lip-care product for daily use."
-    }
-  ]
-},
- {
-  name: "Nourishing Body Lotion",
-  image: "/images/page-17.png",
-  images: ["/images/page-17.png"],
-  price: 399,
-  category: "Body Care",
+    reviews: [
+      {
+        name: "Aditi",
+        rating: 4,
+        comment: "Easy to apply and convenient to carry."
+      },
+      {
+        name: "Tara",
+        rating: 3,
+        comment: "A simple lip-care product for daily use."
+      }
+    ]
+  },
+  {
+    name: "Nourishing Body Lotion",
+    image: "/images/page-17.png",
+    images: ["/images/page-17.png"],
+    price: 399,
+    category: "Body Care",
 
-  description: "A body lotion designed for everyday skin moisturization and body-care routines.",
+    description: "A body lotion designed for everyday skin moisturization and body-care routines.",
 
-  benefits: [
-    "Helps moisturize the skin",
-    "Suitable for everyday body care",
-    "Easy to apply and spread"
-  ],
+    benefits: [
+      "Helps moisturize the skin",
+      "Suitable for everyday body care",
+      "Easy to apply and spread"
+    ],
 
-  rating: 4.6,
-  reviewCount: 2,
+    rating: 4.6,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Sanya",
-      rating: 5,
-      comment: "Leaves my skin feeling soft."
-    },
-    {
-      name: "Mira",
-      rating: 4,
-      comment: "Nice lotion for everyday use."
-    }
-  ]
-},
-{
-  name: "Ceramic Hair Straightener(Flat Iron)",
-  image: "/images/page-63.jpeg",
-  images: ["/images/page-63.jpeg"],
-  price: 1549,
-  category: "Hair Care",
+    reviews: [
+      {
+        name: "Sanya",
+        rating: 5,
+        comment: "Leaves my skin feeling soft."
+      },
+      {
+        name: "Mira",
+        rating: 4,
+        comment: "Nice lotion for everyday use."
+      }
+    ]
+  },
+  {
+    name: "Ceramic Hair Straightener(Flat Iron)",
+    image: "/images/page-63.jpeg",
+    images: ["/images/page-63.jpeg"],
+    price: 1549,
+    category: "Hair Care",
 
-  description: "A ceramic hair straightener designed to help style hair into a sleek, straight look.",
+    description: "A ceramic hair straightener designed to help style hair into a sleek, straight look.",
 
-  benefits: [
-    "Ceramic straightening plate design",
-    "Suitable for at-home hair styling",
-    "Helps create a smooth, straight hairstyle"
-  ],
+    benefits: [
+      "Ceramic straightening plate design",
+      "Suitable for at-home hair styling",
+      "Helps create a smooth, straight hairstyle"
+    ],
 
-  rating: 4.3,
-  reviewCount: 2,
+    rating: 4.3,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Kritika",
-      rating: 5,
-      comment: "Useful for creating a straight hairstyle."
-    },
-    {
-      name: "Pallavi",
-      rating: 4,
-      comment: "Nice styling tool for home use."
-    }
-  ]
-}, 
-{
-  name: "Bath Bomb",
-  image: "/images/page-18.png",
-  images: ["/images/page-18.png"],
-  price: 199,
-  category: "Body Care",
+    reviews: [
+      {
+        name: "Kritika",
+        rating: 5,
+        comment: "Useful for creating a straight hairstyle."
+      },
+      {
+        name: "Pallavi",
+        rating: 4,
+        comment: "Nice styling tool for home use."
+      }
+    ]
+  },
+  {
+    name: "Bath Bomb",
+    image: "/images/page-18.png",
+    images: ["/images/page-18.png"],
+    price: 199,
+    category: "Body Care",
 
-  description: "A bath-time essential designed to add a fun and relaxing touch to your bathing routine.",
+    description: "A bath-time essential designed to add a fun and relaxing touch to your bathing routine.",
 
-  benefits: [
-    "Adds a special touch to bath time",
-    "Suitable for self-care routines",
-    "Makes a thoughtful small gift"
-  ],
+    benefits: [
+      "Adds a special touch to bath time",
+      "Suitable for self-care routines",
+      "Makes a thoughtful small gift"
+    ],
 
-  rating: 3.7,
-  reviewCount: 2,
+    rating: 3.7,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Kiara",
-      rating: 4,
-      comment: "A fun addition to my bath routine."
-    },
-    {
-      name: "Lavanya",
-      rating: 3,
-      comment: "Nice for a little self-care treat."
-    }
-  ]
-},
- {
-  name: "Blue Stone Facial Roller & Gua Sha Set",
-  image: "/images/page-66.jpeg",
-  images: ["/images/page-66.jpeg"],
-  price: 399,
-  category: "Skincare",
+    reviews: [
+      {
+        name: "Kiara",
+        rating: 4,
+        comment: "A fun addition to my bath routine."
+      },
+      {
+        name: "Lavanya",
+        rating: 3,
+        comment: "Nice for a little self-care treat."
+      }
+    ]
+  },
+  {
+    name: "Blue Stone Facial Roller & Gua Sha Set",
+    image: "/images/page-66.jpeg",
+    images: ["/images/page-66.jpeg"],
+    price: 399,
+    category: "Skincare",
 
-  description: "A coordinated facial care set featuring a blue stone facial roller and gua sha tool.",
+    description: "A coordinated facial care set featuring a blue stone facial roller and gua sha tool.",
 
-  benefits: [
-    "Includes two facial massage tools",
-    "Suitable for facial massage routines",
-    "Stylish blue stone appearance"
-  ],
+    benefits: [
+      "Includes two facial massage tools",
+      "Suitable for facial massage routines",
+      "Stylish blue stone appearance"
+    ],
 
-  rating: 4.4,
-  reviewCount: 2,
+    rating: 4.4,
+    reviewCount: 2,
 
-  reviews: [
-    {
-      name: "Shreya",
-      rating: 5,
-      comment: "Both tools look beautiful and are easy to use."
-    },
-    {
-      name: "Nikita",
-      rating: 4,
+    reviews: [
+      {
+        name: "Shreya",
+        rating: 5,
+        comment: "Both tools look beautiful and are easy to use."
+      },
+      {
+        name: "Nikita",
+              rating: 4,
       comment: "A lovely set for my skincare routine."
     }
   ]
@@ -747,7 +747,7 @@ const products = [
     }
   ]
 },
- {
+{
   name: "Hydrating Body Wash",
   image: "/images/page-36.webp",
   images: ["/images/page-36.webp"],
@@ -780,7 +780,7 @@ const products = [
     }
   ]
 },
-  {
+{
   name: "Deep Hydration Face Cream",
   image: "/images/page-33.jpeg",
   images: ["/images/page-33.jpeg"],
@@ -813,7 +813,7 @@ const products = [
     }
   ]
 },
- {
+{
   name: "Hand Cream",
   image: "/images/page-20.png",
   images: ["/images/page-20.png"],
@@ -857,7 +857,7 @@ const products = [
     "A sleeping mask designed to be part of your nighttime skincare routine. Apply it before bedtime as directed for an easy overnight care step.",
 
   benefits: [
-    "Adds an extra step to your nighttime skincare routine.",
+        "Adds an extra step to your nighttime skincare routine.",
     "Designed for overnight skincare use.",
     "Easy to include in your bedtime routine.",
     "Complements your regular skincare products."
@@ -879,7 +879,7 @@ const products = [
     }
   ]
 },
- {
+{
   name: "Deep Slate-Blue Silk/Satin Pillowcase & Sleep Mask Set",
   image: "/images/page-77.png",
   images: ["/images/page-77.png"],
@@ -992,7 +992,7 @@ const products = [
     "Designed for cuticle care.",
     "Adds moisture to the cuticle area.",
     "Complements your regular nail care routine.",
-    "Helps keep the nail area looking neat."
+    "Helps keep the nail area looking neat.",
   ],
 
   rating: 3.7,
@@ -1002,12 +1002,12 @@ const products = [
     {
       name: "Kriti",
       rating: 4,
-      comment: "A useful addition to my regular nail care routine."
+      comment: "A useful addition to my regular nail care routine.",
     },
     {
       name: "Mahi",
       rating: 3.5,
-      comment: "Easy to include in my nail maintenance routine."
+      comment: "Easy to include in my nail maintenance routine.",
     }
   ]
 },
@@ -1067,7 +1067,7 @@ const products = [
   reviews: [
     {
       name: "Avni",
-      rating: 5,
+            rating: 5,
       comment: "The bunny-ear design is adorable. Perfect for my skincare routine."
     },
     {
@@ -1286,8 +1286,7 @@ const products = [
     "A luxury skincare gift box designed around a facial care ritual. Its coordinated presentation makes it a thoughtful choice for gifting and personal self-care.",
 
   benefits: [
-    "Designed for a complete facial care ritual.",
-    "Luxury gift box presentation.",
+        "Luxury gift box presentation.",
     "Suitable for skincare enthusiasts.",
     "A thoughtful option for special occasions."
   ],
@@ -1507,7 +1506,7 @@ const products = [
   rating: 3.7,
   reviewCount: 2,
   reviews: [
-    {
+        {
       name: "Aarohi",
       rating: 4,
       comment: "The sky-blue colour and contrast piping look really elegant."
@@ -1727,7 +1726,7 @@ const products = [
   image: "/images/page-59.png",
   images: ["/images/page-59.png"],
   price: 399,
-  category: "Skincare",
+    category: "Skincare",
   description:
     "A facial-care pairing featuring a blue stone gua sha tool and facial serum. The combination is designed to complement a relaxing facial massage routine.",
   benefits: [
@@ -1748,6 +1747,238 @@ const products = [
       name: "Pallavi",
       rating: 4,
       comment: "A pretty and convenient facial-care combination."
+    }
+  ]
+},
+{
+  name: "Hand-poured Frosted Glass Scented Candal",
+  image: "/images/page-57.png",
+  images: ["/images/page-57.png"],
+  price: 499,
+  category: "Wellness",
+  description:
+    "A hand-poured scented candle presented in a frosted glass container. Its decorative appearance makes it a lovely addition to a relaxing home atmosphere.",
+  benefits: [
+    "Hand-poured candle design",
+    "Frosted glass presentation",
+    "Suitable for home ambience",
+    "Can complement a relaxing evening routine"
+  ],
+  rating: 3.5,
+  reviewCount: 2,
+  reviews: [
+    {
+      name: "Tara",
+      rating: 3.5,
+      comment: "The frosted glass container looks beautiful as a decor piece."
+    },
+    {
+      name: "Misha",
+      rating: 3.5,
+      comment: "A nice addition to my relaxing evening setup."
+    }
+  ]
+},
+{
+  name: "Daily Vitamin Capsules",
+  image: "/images/page-04.png",
+  images: ["/images/page-04.png"],
+  price: 499,
+  category: "Wellness",
+  description:
+    "A vitamin capsule product presented as a daily wellness essential. Check the product packaging for its ingredients, directions and recommended usage before use.",
+  benefits: [
+    "Capsule-based product format",
+    "Designed as a daily wellness product",
+    "Convenient format",
+    "Easy to store with other wellness essentials"
+  ],
+  rating: 4.0,
+  reviewCount: 2,
+  reviews: [
+    {
+      name: "Anika",
+      rating: 4,
+      comment: "The packaging looks neat and convenient."
+    },
+    {
+      name: "Rashi",
+      rating: 4,
+      comment: "A simple addition to the wellness collection."
+    }
+  ]
+},
+{
+  name: "Ice-Blue Glazed Chrome Almond Press-on Nails Set ",
+  image: "/images/page-88.jpeg",
+  images: ["/images/page-88.jpeg"],
+  price: 399,
+  category: "Body Care",
+  description:
+    "A decorative press-on nail set featuring an ice-blue glazed chrome finish and an elegant almond-shaped design. A stylish choice for a polished nail look.",
+  benefits: [
+    "Ice-blue glazed chrome appearance",
+    "Elegant almond-shaped design",
+    "Decorative finish for a stylish look",
+    "An alternative to traditional nail polish"
+  ],
+  rating: 4.4,
+  reviewCount: 2,
+  reviews: [
+    {
+      name: "Avni",
+      rating: 4.5,
+      comment: "The chrome finish looks so pretty, especially in the blue shade."
+    },
+    {
+      name: "Tanya",
+      rating: 4,
+      comment: "I really like the almond shape and glossy appearance."
+    }
+  ]
+},
+{
+  name: "Lip Gloss Trio",
+  image: "/images/page-30.jpeg",
+  images: ["/images/page-30.jpeg"],
+  price: 399,
+  category: "Skincare",
+  description:
+    "A coordinated set of three lip glosses for adding a glossy finish to your lip looks. A convenient set for experimenting with different lip styles.",
+  benefits: [
+    "Includes three lip glosses",
+    "Glossy lip finish",
+    "Useful for different makeup looks",
+    "A convenient addition to a makeup collection"
+  ],
+  rating: 3.7,
+  reviewCount: 2,
+  reviews: [
+    {
+      name: "Naina",
+      rating: 4,
+      comment: "I like having three glosses in one set."
+    },
+    {
+      name: "Mira",
+      rating: 3.5,
+      comment: "A cute set for everyday makeup looks."
+    }
+  ]
+},
+{
+  name: "Sonic Silicone Facial Cleansing Brush With Charging Dock",
+  image: "/images/page-70.jpeg",
+  images: ["/images/page-70.jpeg"],
+  price: 899,
+  category: "Skincare",
+  description:
+    "An electronic facial cleansing accessory featuring a silicone brush and charging dock. Designed to add a device-based cleansing step to your skincare routine.",
+  benefits: [
+    "Silicone facial cleansing brush",
+    "Includes a charging dock",
+    "Electronic skincare accessory",
+    "Adds a device-based step to facial cleansing"
+  ],
+  rating: 4.6,
+  reviewCount: 2,
+  reviews: [
+    {
+      name: "Ishika",
+      rating: 5,
+      comment: "The charging dock makes the set look neat and organized."
+    },
+    {
+      name: "Radhika",
+      rating: 4,
+      comment: "A useful-looking addition to my skincare collection."
+    }
+  ]
+},
+{
+  name: "Plush Extra-wide Spa Skin-care HeadBand",
+  image: "/images/page-48.png",
+  images: ["/images/page-48.png"],
+  price: 299,
+  category: "Skincare",
+  description:
+    "A plush, extra-wide headband designed to keep hair away from the face during skincare routines, face washing and other self-care activities.",
+  benefits: [
+    "Extra-wide headband design",
+    "Plush appearance",
+    "Keeps hair away from the face",
+    "Useful during skincare and face washing"
+  ],
+  rating: 3.4,
+  reviewCount: 2,
+  reviews: [
+    {
+      name: "Pihu",
+      rating: 3.5,
+      comment: "The extra-wide design is cute and practical."
+    },
+    {
+      name: "Roshni",
+      rating: 3.5,
+      comment: "A simple accessory for my face-washing routine."
+    }
+  ]
+},
+{
+  name: "Boxed Set of glossy steel-blue almond press-on Nails",
+  image: "/images/page-94.jpeg",
+  images: ["/images/page-94.jpeg"],
+  price: 399,
+  category: "Body Care",
+  description:
+    "A boxed press-on nail set featuring a glossy steel-blue finish and almond-shaped nails. Its coordinated colour and shape create a neat, polished appearance.",
+  benefits: [
+    "Glossy steel-blue finish",
+    "Almond-shaped nail design",
+    "Presented in a box",
+    "Suitable for creating a coordinated nail look"
+  ],
+  rating: 4.1,
+  reviewCount: 2,
+  reviews: [
+    {
+      name: "Diya",
+      rating: 4.5,
+      comment: "The steel-blue shade looks elegant and different."
+    },
+    {
+      name: "Kashvi",
+      rating: 3.5,
+      comment: "I like the glossy finish and almond shape."
+    }
+  ]
+},
+{
+  name: "Hair Dryer",
+  image: "/images/page-46.png",
+  images: ["/images/page-46.png"],
+  price: 1199,
+  category: "Hair Care",
+  description:
+    "A hair styling appliance designed for drying hair after washing. A practical addition to your everyday hair-care and styling essentials.",
+  benefits: [
+    "Designed for drying hair",
+    "Useful after hair washing",
+    "Suitable for everyday hair-care routines",
+    "An essential hair styling appliance"
+  ],
+  rating: 4.3,
+  reviewCount: 2,
+  reviews: [
+    {
+      name: "Aarohi",
+      rating: 4.5,
+      comment: "A useful appliance to keep with my hair-care essentials."
+    },
+    {
+      name: "Sneha",
+      rating: 4,
+      comment: "Simple and practical for my hair-drying routine."
     }
   ]
 },
@@ -2377,7 +2608,7 @@ const products = [
       rating: 4.5,
       comment: "The silicone brush feels gentle and is easy to handle."
     },
-    {
+        {
       name: "Kavya",
       rating: 4,
       comment: "A useful addition to my face cleansing routine."
@@ -2652,7 +2883,7 @@ const updatedProducts = products.map((product) => {
   else if (name.includes("cleanser")) {
     ingredients ||= "Aqua, Glycerin, Aloe Vera Extract, Cocamidopropyl Betaine and Vitamin E.";
     usage ||= "Wet your face, apply a small amount of cleanser, gently massage and rinse with water.";
-  } 
+  }
   else if (name.includes("serum")) {
     ingredients ||= "Aqua, Hyaluronic Acid, Niacinamide, Glycerin and Vitamin B5.";
     usage ||= "Apply a few drops to clean skin and gently spread over your face. Follow with moisturizer.";
@@ -2754,10 +2985,18 @@ const updatedProducts = products.map((product) => {
     usage ||= "Use according to the product's intended purpose and follow the instructions provided with the packaging.";
   }
 
-  return {
+    return {
     ...product,
     ingredients,
     usage,
+
+    // Delivery charges
+    deliveryCharge:
+      Number(product.price) < 250
+        ? 10
+        : Number(product.price) < 500
+        ? 20
+        : 0,
   };
 });
 

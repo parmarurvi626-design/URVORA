@@ -1,6 +1,7 @@
 
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 
 function Signup() {
   const [showPassword, setShowPassword] = useState(false);
@@ -11,6 +12,7 @@ function Signup() {
   const [isLoading, setIsLoading] = useState(false);
 
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSignup = async (e) => {
     e.preventDefault();
@@ -37,10 +39,12 @@ function Signup() {
         return;
       }
 
-      // Go to home page after successful signup
-      navigate("/");
+      // Save the newly registered user's details
+      login(data.user);
 
+      navigate("/");
     } catch (error) {
+      console.error("Signup error:", error);
       setMessage("Unable to connect to the server. Please try again.");
     } finally {
       setIsLoading(false);
