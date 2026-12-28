@@ -7,12 +7,12 @@ const orderSchema = new mongoose.Schema({
         ref: "User",
         required: true
     },
+
     items: [
         {
             productId: {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: "Product",
-                required: true
+                type: String,
+                default: ""
             },
             name: {
                 type: String,
@@ -33,21 +33,46 @@ const orderSchema = new mongoose.Schema({
             }
         }
     ],
+
     totalAmount: {
         type: Number,
         required: true
     },
+
     shippingAddress: {
         type: String,
         required: true
     },
+
+    paymentMethod: {
+        type: String,
+        default: "Cash on Delivery"
+    },
+
+    coupon: {
+        type: String,
+        default: ""
+    },
+
+    discount: {
+        type: Number,
+        default: 0
+    },
+
+    deliveryCharges: {
+        type: Number,
+        default: 0
+    },
+
     status: {
         type: String,
         enum: ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"],
         default: "Pending"
     }
+
 }, { timestamps: true });
 
 const Order = mongoose.model("Order", orderSchema);
 
 module.exports = Order;
+
