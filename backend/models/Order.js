@@ -69,10 +69,8 @@ const orderSchema = new mongoose.Schema({
         enum: ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"],
         default: "Pending"
     }
-
 }, { timestamps: true });
 
 const Order = mongoose.model("Order", orderSchema);
 
 module.exports = Order;
-

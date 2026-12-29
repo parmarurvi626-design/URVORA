@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useBag } from "../context/BagContext";
+import { useAuth } from "../context/AuthContext";
 
 function Checkout() {
   const {
@@ -15,12 +16,17 @@ function Checkout() {
     markOrderPlaced,
   } = useBag();
 
+  const { user } = useAuth();
+
   const [detailsSubmitted, setDetailsSubmitted] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState("COD");
   const [onlinePaymentType, setOnlinePaymentType] = useState("");
   const [upiId, setUpiId] = useState("");
   const [customerDetails, setCustomerDetails] = useState({});
+  const [isPlacingOrder, setIsPlacingOrder] = useState(false);
+  const [orderId, setOrderId] = useState("");
+  const [orderError, setOrderError] = useState("");
 
   const handleContinue = (e) => {
     e.preventDefault();
@@ -38,9 +44,10 @@ function Checkout() {
 
     setCustomerDetails(details);
     setDetailsSubmitted(true);
+    setOrderError("");
   };
 
-  const handlePlaceOrder = () => {
+  const handlePlaceOrder = async () => {
     if (paymentMethod === "ONLINE" && !onlinePaymentType) {
       alert("Please select an online payment option.");
       return;
@@ -55,18 +62,83 @@ function Checkout() {
       return;
     }
 
-    markOrderPlaced({
-      customer: customerDetails,
-      paymentMethod:
-        paymentMethod === "COD"
-          ? "Cash on Delivery"
-          : onlinePaymentType === "UPI"
-          ? `UPI ID (${upiId})`
-          : onlinePaymentType,
-    });
+    if (!user?.id) {
+      alert("Please log in before placing your order.");
+      return;
+    }
 
-    setOrderPlaced(true);
-    clearBag();
+    if (isPlacingOrder) return;
+
+    setIsPlacingOrder(true);
+    setOrderError("");
+
+    const selectedPaymentMethod =
+      paymentMethod === "COD"
+        ? "Cash on Delivery"
+        : onlinePaymentType === "UPI"
+        ? `UPI ID (${upiId.trim()})`
+        : onlinePaymentType;
+
+    const shippingAddress = [
+      customerDetails.fullName,
+      customerDetails.phone,
+      customerDetails.email,
+      customerDetails.address,
+      customerDetails.city,
+      customerDetails.pinCode,
+    ]
+      .filter(Boolean)
+      .join(", ");
+
+    const orderData = {
+      userId: user.id,
+      items: bag.map((item) => ({
+        id: item.id,
+        name: item.name,
+        image: item.image || "",
+        quantity: Number(item.quantity || 1),
+        price: Number(item.price),
+      })),
+      totalAmount: Number(totalAmount),
+      shippingAddress,
+      paymentMethod: selectedPaymentMethod,
+      coupon: coupon || "",
+      discount: Number(discount) || 0,
+      deliveryCharges: Number(deliveryCharges) || 0,
+    };
+
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(orderData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to place your order.");
+      }
+
+      setOrderId(data.order?._id || "");
+
+      markOrderPlaced({
+        customer: customerDetails,
+        paymentMethod: selectedPaymentMethod,
+      });
+
+      setOrderPlaced(true);
+      clearBag();
+    } catch (error) {
+      console.error("Order placement error:", error);
+      setOrderError(
+        error.message || "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsPlacingOrder(false);
+    }
   };
 
   if (orderPlaced) {
@@ -81,8 +153,14 @@ function Checkout() {
 
           <p className="text-gray-500 mt-4">
             Thank you for shopping with URVORA.
-            Your demo order has been placed successfully.
+            Your order has been saved successfully.
           </p>
+
+          {orderId && (
+            <p className="text-sm text-gray-500 mt-4">
+              Order ID: <span className="font-semibold">{orderId}</span>
+            </p>
+          )}
 
           <p className="mt-5 text-sm text-[#476885]">
             Payment Method:{" "}
@@ -317,7 +395,7 @@ function Checkout() {
                             Online Payment
                           </p>
                           <p className="text-sm text-gray-500 mt-1">
-                            Pay securely using your preferred UPI app.
+                            Pay using your preferred UPI app.
                           </p>
                         </div>
                       </label>
@@ -369,9 +447,7 @@ function Checkout() {
                             <input
                               type="text"
                               value={upiId}
-                              onChange={(e) =>
-                                setUpiId(e.target.value)
-                              }
+                              onChange={(e) => setUpiId(e.target.value)}
                               placeholder="example@upi"
                               className="w-full border border-gray-300 px-4 py-3 outline-none focus:border-[#172B4D]"
                             />
@@ -386,12 +462,19 @@ function Checkout() {
                     )}
                   </div>
 
+                  {orderError && (
+                    <p className="mt-5 text-sm text-red-600">
+                      {orderError}
+                    </p>
+                  )}
+
                   <button
                     type="button"
                     onClick={handlePlaceOrder}
-                    className="mt-8 w-full bg-[#172B4D] text-white py-4 hover:bg-[#263F66] active:scale-[0.98] transition-all duration-200 cursor-pointer"
+                    disabled={isPlacingOrder}
+                    className="mt-8 w-full bg-[#172B4D] text-white py-4 hover:bg-[#263F66] active:scale-[0.98] transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    PLACE ORDER
+                    {isPlacingOrder ? "PLACING YOUR ORDER..." : "PLACE ORDER"}
                   </button>
                 </>
               )}
@@ -451,9 +534,7 @@ function Checkout() {
               <div className="flex justify-between text-sm text-gray-600">
                 <span>Delivery Charges</span>
                 <span>
-                  {deliveryCharges === 0
-                    ? "FREE"
-                    : `₹${deliveryCharges}`}
+                  {deliveryCharges === 0 ? "FREE" : `₹${deliveryCharges}`}
                 </span>
               </div>
 
