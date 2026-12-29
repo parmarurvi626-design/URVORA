@@ -1,0 +1,9 @@
+
+{
+  "name": "urvora",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "serverless-http": "^3.2.0"
+  }
+}
