@@ -20,14 +20,14 @@ function Login() {
     setIsLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/login", {
+      const response = await fetch("/api/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
           email: email.trim().toLowerCase(),
-          password: password,
+          password,
         }),
       });
 
@@ -38,9 +38,17 @@ function Login() {
         return;
       }
 
-      // Save logged-in user's details
-      login(data.user);
+      const loggedInUser = {
+        ...data.user,
+        id: data.user?.id || data.user?._id,
+      };
 
+      if (!loggedInUser.id) {
+        setMessage("User ID was not received. Please try again.");
+        return;
+      }
+
+      login(loggedInUser);
       navigate("/");
     } catch (error) {
       console.error("Login error:", error);
@@ -53,7 +61,6 @@ function Login() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] px-4">
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg">
-
         <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">
           Welcome Back
         </h1>
@@ -62,11 +69,7 @@ function Login() {
           Login to your URVORA account
         </p>
 
-        <form
-          onSubmit={handleLogin}
-          className="space-y-5"
-          autoComplete="off"
-        >
+        <form onSubmit={handleLogin} className="space-y-5" autoComplete="off">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Email Address
@@ -144,7 +147,6 @@ function Login() {
             Sign Up
           </Link>
         </p>
-
       </div>
     </div>
   );
