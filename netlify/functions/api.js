@@ -1,5 +1,8 @@
 
+const { withLambda } = require("@netlify/aws-lambda-compat");
 const serverless = require("serverless-http");
 const app = require("../../backend/server");
 
-exports.handler = serverless(app);
+const handler = serverless(app);
+
+exports.default = withLambda(handler);
